@@ -1,0 +1,409 @@
+Document Number
+TBD
+Owner
+1Rivet - PMO
+Classification
+Medium
+Type
+Template
+Access Permission
+1R - India
+
+Document Number
+TBD
+Owner
+1Rivet - PMO
+Classification
+Medium
+Type
+Template
+Access Permission
+1R - India
+
+Test Plan 
+MAY 9, 2025
+
+Test Plan 
+MAY 9, 2025
+
+www.1rivet.com
+www.1rivet.com
+Washington, D.C. | New York | Toronto | India
+Washington, D.C. | New York | Toronto | India
+Table of Contents
+1	Purpose	4
+2	Project overview	4
+3	Technologies Used	4
+4	Scope	4
+5	Assumptions & Constraints	6
+6	Test Strategy and Testing Approach	7
+7	Validation Phase Deliverables	10
+8	Testing Environment Configuration	10
+9	Raising a Defect/Logging a Ticket	11
+10	Testing Phase Entry/Exit Criteria	11
+11	QA Team Responsibilities	12
+12	Risks & Contingencies	12
+13	Approvals	13
+
+
+
+
+Revision Log
+Date
+Revision #
+Author
+Change Description
+07/30/2019
+01
+SQA
+Initial Draft
+08/13/2024
+02
+SQA
+	•	Added API and Security Testing under Test Strategy and approach section
+	•	Updated test environments section. 
+	•	Added new test categories (Automation and API)
+	•	Updated defect logging types (Azure/JIRA) in Raising a Defect Section
+	•	Updated Severity details in Raising a Defect Section
+05/09/2025
+
+
+
+03
+SQA
+	•	Expanded Purpose, Scope, and Project Overview sections for improved clarity.
+	•	Added detailed objectives and descriptions for new and existing test categories including Mobile, Performance, and Configuration Testing.
+	•	Introduced additional testing approaches such as Exploratory and Ad-Hoc Testing.
+	•	Updated Test Environment details with specific platforms and tools.
+	•	Enhanced Defect Logging process with more comprehensive field definitions for Azure DevOps and JIRA.
+	•	Added Testing Phase Entry and Exit Criteria to establish clear readiness and completion benchmarks.
+	•	Defined QA team roles and responsibilities in detail.
+	•	Included a Risks and Contingencies section to identify and manage potential project risks.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Purpose
+	•	Define the testing deliverables for the project.
+	•	Communicate the Test Strategy to all responsible parties.
+	•	 Define the roles and responsibilities of the QA team members.
+	•	Identify and communicate the risks and contingencies to all relevant stakeholders.
+Project overview
+	•	Add project details here 
+Technologies Used
+Development
+	•	
+	•	
+	•	
+QA Automation
+	•	
+	•	
+Performance
+	•	
+API
+	•	
+Mobile 
+	•	
+Security
+	•	
+Scope
+Define scope for testing.
+	•	Module 1
+	•	Sub module 1
+	•	Sub module 2
+	•	
+	•	Module 2
+	•	Sub module 1
+	•	Sub module 2
+	•	Module 3
+	•	Sub module 1
+	•	Sub module 2
+
+Test Categories
+Objective
+Scope
+Requirements Testing
+
+
+
+Ensure functional and non-functional requirements align with business goals.
+Verifies compliance with all specified requirements and ensures the system meets user expectations.
+
+
+
+
+API Testing
+Validate API functionality before UI integration.
+Tests API endpoints for correctness, performance, security, and data handling capabilities.
+Functional Testing
+Ensure core system functions meet business requirements.
+Verifies that system features and workflows perform as intended per business requirements.
+Integration Testing
+
+
+
+Ensure proper interaction between system components.
+
+
+
+Tests interactions between modules, databases, external services, and APIs to ensure smooth integration.
+Automation Testing
+Speed up repetitive test processes like regression and smoke testing.
+Automates repetitive test cases to increase efficiency and consistency in execution.
+Performance Testing
+
+
+
+Assess system performance under varying load conditions.
+Tests system responsiveness, scalability, load handling, and stress tolerance under different scenarios.
+Security Testing
+
+
+
+Identify vulnerabilities and ensure data protection.
+Validates security mechanisms such as encryption, user authentication, and authorization protocols.
+
+
+
+Configuration Testing
+
+
+
+
+
+Ensure compatibility across OS, devices, and environments.
+
+Verifies software stability and functionality across multiple hardware configurations and platforms.
+Database Testing
+ 
+
+
+Ensure data integrity, accuracy, completeness, and compliance with business rules.
+Covers schema validation, stored procedures, views, triggers, data migration, ETL processes, and data quality checks.
+ETL Testing
+ 
+
+
+Validate the Extract, Transform, and Load process for correctness and completeness.
+Ensures source data is correctly extracted, transformed per business logic, and loaded without loss or corruption.
+User Acceptance Testing (UAT)
+
+
+
+Ensure the system meets business needs and user expectations.
+Validates that the system satisfies end-user requirements, ensuring readiness for production release.
+
+Assumptions & Constraints
+Assumptions
+	•	All requirements, environments, test data, tools, and documentation will be complete, validated, and accessible prior to test execution.
+	•	The QA team will have timely access to necessary systems, credentials, and defect tracking tools (e.g., Azure DevOps, JIRA).
+	•	Code deployments will follow the agreed schedule, and defects will be resolved within defined timelines.
+	•	Project stakeholders will be available for timely clarifications, support, and approvals throughout the testing phase.
+	•	The test environment will be stable and accessible throughout the test execution phase.
+	•	Any changes in project scope or requirements after testing begins will be managed through proper change control processes.
+Constraints
+	•	Testing activities are subject to project timelines, resource availability, and budget constraints.
+	•	Delays in environment setup, code deployment, or third-party system availability may impact testing schedules.
+	•	Environment instability or limited access may affect test execution and coverage.
+	•	Cross-platform testing will be restricted to selected devices, operating systems, and browsers based on business priorities.
+	•	Any external dependencies or third-party system availability could affect test schedules.
+	•	Data privacy concerns and data limitations may restrict the types of tests that can be executed.
+Test Strategy and Testing Approach
+Below are the applications testing approaches:
+Smoke Testing
+	•	Smoke testing is the initial testing process exercised to check whether the software under test is ready/stable for further testing.
+	•	Prior to start Smoke testing, few test cases need to create once to use for smoke testing. These test cases are executed prior to starting actual testing to check critical functionalities of the program are working fine.
+	•	The Smoke testing is typically executed by testers after every build is received for checking the build is in testable condition. This type of testing is applicable in the Integration Testing, System Testing and Acceptance Testing levels.
+Sanity Testing
+	•	Sanity testing is usually performed when any minor bug is fixed or when there is a small change in the functionality. It is a test which is done by the testers to ensure that the functionality is working as expected.
+	•	After the changes or fixes are done in the code the software build is available to the testers. Post installation of the build the testers will do the Sanity testing of the changed functionality instead of doing the entire regression testing which will take more time.
+Functional Testing: 
+	•	Functional testing is a type of black box testing that bases its test cases on the specifications of the software component under test. 
+	•	Functional testing usually describes what the system does.
+	•	Every feature and functionality of the system is tested by providing appropriate input, verifying the output and comparing the actual results with the expected results. 
+	•	This testing involves checking the User Interface, APIs, Database, security, client/ server applications and functionality of the Application under Test.
+
+Exploratory Testing: 
+	•	Exploratory testing is an approach to software testing that is concisely described as simultaneous learning, test design and test execution. 
+	•	Exploratory testing is a style of software testing that emphasizes the personal freedom and responsibility of the individual tester to continually optimize the quality of his/her work by treating test-related learning, test design, test execution, and test result interpretation as mutually supportive activities that run in parallel throughout the project.
+	•	In addition to executing all the test scripts against the applications the QA team will be performing some exploratory testing in an intent to uncover any additional scenarios that might have been missed in the documented test scripts/cases.
+Regression Testing 
+	•	Regression testing is the selective retesting of a system or component to verify that modifications have not caused unintended effects, and that the system or component still works as specified in the requirements.
+	•	Regression Testing is nothing but full or partial selection of already executed test cases which are re-executed to ensure existing functionalities work fine.
+	•	This testing is done to make sure that new code changes should not have side effects on the existing functionalities. It ensures that old code still works once the new code changes are done.
+Ad-Hoc Testing
+	•	Testing performed without proper planning and documentation. Such kind of tests are executed only once unless we uncover the defects.
+	•	Ad hoc Testing is done after formal testing is performed on the application. 
+	•	Ad hoc methods are the least formal type of testing as it is NOT a structured approach.
+         Automation Testing
+	•	It is basically an automation process of a manual process. Like regression testing, Automation testing is also used to test the application from load, performance, and stress point of view.
+	•	In other word, Automation testing uses automation tools to write and execute test cases, no manual involvement is required while executing an automated test suite. 
+	•	Usually, testers write test scripts and test cases using the automation tool and then group into test suites.
+	•	The main goal of Automation testing is to increase the test efficiency and develop software value.
+Mobile Testing
+	•	Mobile testing is a type of testing performed to validate the functionality, usability, and performance of mobile applications on various devices and operating systems.
+	•	The system is evaluated across a mixture of devices, operating systems (such as iOS and Android), and screen sizes to ensure that the application works as expected under diverse conditions.
+	•	Mobile testing involves testing the application's responsiveness, load time, stability, and overall user experience on different mobile devices.
+	•	The goal of mobile testing is to ensure compatibility with different platforms, prevent app crashes, and enhance the mobile user experience, while also identifying performance issues such as battery consumption and network-related issues.
+
+Performance Testing
+	•	Software Performance testing is type of testing perform to determine the performance of system to major the measure, validate or verify quality attributes of the system like responsiveness, Speed, Scalability, Stability under variety of load conditions. 
+	•	The system is evaluated under a mixture of load conditions and checks the time required responding by the system under varying workloads. 
+	•	Software performance testing involves the testing of application under test to ensure that the application is working as expected under variety of load conditions. 
+	•	The goal of performance testing is not only finding the bugs in the system but also to eliminate the performance bottlenecks from the system.
+Security Testing
+	•	Security testing is a process used to identify, assess, and address vulnerabilities, threats, and risks in a system or application to ensure that it is protected against potential attacks or unauthorized access.
+	•	Security testing is crucial for several reasons, primarily because it helps protect sensitive data and maintain the integrity, availability, and confidentiality of systems and applications.
+	•	The main goal is to verify that the system adheres to security requirements and to confirm that it can withstand malicious activities.
+Data Migration Testing
+	•	Data Migration Testing is performed to ensure that data is accurately moved from the old system to the new system without data loss, corruption, or unauthorized transformation.
+	•	It validates that all data fields are correctly mapped and migrated, and ensures referential integrity between source and target systems.
+	•	This testing also checks for completeness, data quality, and consistency after migration.
+	•	The primary objective is to ensure the integrity and accuracy of data during and after the migration process.
+
+ETL Testing (Extract, Transform, Load)
+	•	ETL Testing is conducted to verify the data extraction from source systems, proper transformation according to business rules, and successful loading into the target data warehouse.
+	•	It involves validating the data flow, transformation logic, data integrity, and load performance.
+	•	This testing ensures the accuracy and reliability of business intelligence and reporting data.
+	•	Common areas include data validation, data completeness, and transformation correctness.
+
+ User Acceptance Testing (UAT)
+	•	UAT is performed by the end-users to validate whether the system meets the business requirements and is ready for deployment.
+	•	It is usually the final testing phase before the software goes live.
+	•	UAT ensures that the system behaves as expected in real-world scenarios and workflows.
+	•	Any discrepancies identified during UAT are addressed before production release.
+
+Validation Phase Deliverables
+The following deliverables will be completed during the Validation Phase of the project.
+	•	Test Plan
+	•	Test Scenario & Test Cases Document
+	•	Test Case Execution Results, Test Scripts (if applicable)
+	•	Defect Report (Logged in Project management tool, like JIRA, DevOps)
+ Testing Environment Configuration
+The testing environment configuration supports web, mobile, desktop, API, database, ETL, automation, performance, and security testing. It includes various platforms, tools, and configurations to ensure comprehensive test coverage across all components of the system.
+Component 
+Details 
+Test Environment
+  
+Operating System
+  
+Devices
+  
+Browsers
+  
+API Testing Tools
+ 
+Test Execution Tool
+ 
+Test Management Tool
+ 
+Defect Tracker
+
+Performance Testing Tools
+
+Data Validation Tools
+
+Security Testing Tools
+
+
+Raising a Defect/Logging a Ticket  
+A defect is a shortcoming or deviation from expected behavior. When logging a defect in defect tracking tools like Azure DevOps or JIRA, the following details are typically required:
+
+Common Fields in Azure and JIRA:
+	•	Title/Summary: Clear, concise description of the defect.
+	•	Description: Detailed info including steps to reproduce, expected vs actual results, and relevant screenshots/logs.
+	•	Severity: Impact level on the system (e.g., Critical, Major, Minor).
+	•	Priority: Urgency to fix the defect (e.g., High, Medium, Low).
+	•	Status: Current state of the defect (e.g., New/To Do, In Progress, Resolved, Closed).
+	•	Assigned To / Assignee: Person or team responsible for fixing the defect.
+	•	Environment: Details on OS, browser, hardware, or other relevant environment info.
+	•	Attachments: Screenshots, logs, or files supporting the defect.
+	•	Steps to Reproduce: Sequence of actions to recreate the defect.
+	•	Root Cause Analysis: Underlying cause, if identified.
+	•	Comments/Resolution: Notes on fixes, updates, and discussions.
+
+Azure-Specific Fields:
+	•	Build/Version: Application version where the defect was found.
+	•	Tags: Keywords for categorization and filtering.
+	•	Work Items/Links: Related user stories or work items.
+
+JIRA-Specific Fields:
+	•	Issue Type: Usually "Bug" or a custom issue type.
+	•	Reporter: Person who logged the defect.
+	•	Labels: Tags or keywords for easier searching.
+	•	Linked Issues: Relationships to other issues (e.g., blocks, duplicates).
+	•	Resolution: Outcome of the defect (e.g., Fixed, Won’t Fix).
+	•	NOTE: We follow the below-naming convention:
+            US ID_Main Module_Sub Module_Description of the defect.
+
+Testing Phase Entry/Exit Criteria
+    Phase Entry Criteria: 
+	•	Test Environment Setup: All required environments (web, mobile, desktop) are properly configured, stable, and accessible with the necessary login credentials.
+	•	Test Data Availability: The required test data is prepared, loaded, and accessible in the test environments.
+	•	Access Permissions: QA has the necessary permissions to execute test scripts and access all relevant application features.
+	•	Build Deployment: The correct build is deployed to the test environment and verified for accuracy and completeness.
+	•	Test Documentation: All test cases, test scripts, and testing artifacts are reviewed, approved, and ready for execution.
+
+   Phase Exit Criteria:
+	•	Defect Resolution: Critical defects have been identified, resolved, re-tested, and closed.
+	•	Regression Testing Passed: All regression tests have been executed successfully, with no new defects introduced.
+	•	Defect Management: All defects are documented, tracked, and closed in the defect tracking tool.
+	•	Test Report Finalized: The test summary report is completed, including test results and metrics, and approved by stakeholders.
+	•	Sign-off Obtained: Formal sign-off is received from the QA Lead, Project Manager, or other designated stakeholders.
+QA Team Responsibilities 
+The following would be the main responsibilities of the QA Team during Validation phase of the Project:
+	•	Test Plan creation
+	•	Test Cases creation
+	•	Test Scenario creation
+	•	Test Data Creation
+	•	Report testing progress / status
+	•	Report Defects in defect management tool
+	•	Re-verification of reported defects and accordingly changing their status
+	•	Test Closure
+
+Risks & Contingencies
+The following table describes the key risks to the success of this test plan and contingencies to address them: 
+Risk
+Contingencies
+Test environment access issues – Blocker issue for the test team as they won’t be able to carry out any testing 
+QA team will coordinate with the Dev team in order to manage the relevant test environments/ Setup and ensure that the team has proper access.
+Authorization issues with applications during testing due to which testing cannot continue
+If the issues cannot be resolved by QA team the DEV team will assist in resolving the issues.
+Web Service availability
+In case of unavailability of web services for the QA team to test the functionality, they will coordinate with the Dev team to ensure the services are running
+
+Approvals
+I have reviewed and approved this document as the official Test Plan Document for project, and it accurately reflects the current understanding of the testing objectives. Following approval of this document, changes will be governed by the project’s change management process.
+Date
+Name
+Position / Role
+MM/DD/YYYY
+John Doe
+Project Manager
+MM/DD/YYYY
+John Doe
+Tech Lead
+MM/DD/YYYY
+John Doe
+QA Lead
+
+
