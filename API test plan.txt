@@ -1,0 +1,21 @@
+Assumptions
+
+QA environments are stable, reachable, and have required network/API access.
+API specifications (endpoints, schemas, status codes, error models) are baselined before test execution.
+Test accounts for all roles (Employee, Manager, HR/Admin) are provisioned with valid auth tokens/credentials.
+Seed test data exists for task lifecycle, approval/rejection, and monthly reporting scenarios.
+Scheduler/email integrations are available in non-prod (or equivalent trigger endpoints are exposed for QA).
+Logging/traceability is enabled so request IDs, failures, and background job outcomes can be validated.
+Defect and test management tools are accessible to QA/Dev with proper permissions.
+External dependencies (mail service, reporting jobs, DB access) are available during planned test windows.
+
+Constraints
+
+Changing API contracts during execution may force frequent test case rework.
+Limited production-like data volume may reduce confidence in reporting/performance realism.
+Time-dependent workflows (daily reminders, month-end reports) require clock control or manual trigger support.
+Dependency outages/instability (email, scheduler, DB, auth) can block end-to-end API validation.
+External service quotas/rate limits in QA may cap load and negative/destructive testing depth.
+Restricted direct DB/log access may limit deep state verification for some backend-only flows.
+Tight timelines may prioritize critical path APIs over full regression in every cycle.
+Environment refreshes/data resets can invalidate previously executed scenario continuity.
