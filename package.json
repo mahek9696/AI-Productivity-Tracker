@@ -1,0 +1,23 @@
+{
+  "name": "ai-productivity-tracker",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mahek9696/AI-Productivity-Tracker.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/mahek9696/AI-Productivity-Tracker/issues"
+  },
+  "homepage": "https://github.com/mahek9696/AI-Productivity-Tracker#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "@types/node": "^25.5.0"
+  }
+}
