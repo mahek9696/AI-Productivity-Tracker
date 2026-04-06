@@ -1,21 +1,167 @@
+4. Introduction
+
+This API Test Plan defines the QA strategy for validating the AI Productivity Tracker task management and reporting APIs. The objective is to ensure that task lifecycle processing, approval workflows, productivity metrics, and reporting outputs are functionally correct, secure, and traceable across Employee, Manager, and HR roles.
+
+The plan focuses on API-level verification of business workflows, validation rules, access controls, database consistency, and integration-dependent behaviors such as notification triggers.
+
+6. Scope
+
+In Scope
+
+- Employee Task APIs: create, save draft, edit, submit, revoke/cancel tasks; validate mandatory fields (task title, category, estimated hours, actual hours, tool used), filtering, and task history retrieval.
+- Productivity Calculation APIs: validate business rule for productivity calculation: Productivity Hours Saved = Estimated Hours - Actual Hours.
+- Manager Review APIs: validate project/team-based task retrieval, approve/reject actions, rejection reason capture, and manager task submission workflows.
+- HR Configuration APIs: validate employee onboarding/mapping (department, project, manager), project assignment, AI tools master data, reminder configuration, and threshold rule configuration.
+- Reporting and Analytics APIs: validate monthly and on-demand reports, employee/team/department/project summaries, AI tool usage insights, and export output generation (Excel/PDF).
+- Notification API coverage: validate email notification trigger and payload when a task is rejected.
+- Explicit role-based validation: verify Employee, Manager, and HR authorization boundaries for all applicable endpoints.
+- End-to-end workflow validation: Task creation -> Submit -> Manager approval/rejection -> Reporting.
+- Data consistency checks between API response and persisted database state.
+
+Role-Based Scope
+
+- Employee Scope:
+  Validate the complete employee task lifecycle from initial creation to final submission and cancellation/revocation. Verify that draft save and edit flows preserve data correctly, mandatory fields are strictly enforced (task title, category, estimated hours, actual hours, tool used), and meaningful validation messages are returned for missing/invalid inputs. Confirm employee-level retrieval behaviors such as filtering, sorting, and task history visibility. Validate productivity logic at task level using Productivity Hours Saved = Estimated Hours - Actual Hours, including scenarios where estimated hours are greater than, equal to, and less than actual hours.
+
+- Manager Scope:
+  Validate manager APIs for project-based and team-based workload visibility, ensuring managers can fetch only the tasks mapped to their authorized teams/projects. Verify manager submission and review workflows, including approve/reject actions and state transitions after decisioning. Confirm rejection reason capture is mandatory when applicable, stored correctly, and reflected in downstream task history. Validate role-bound permissions so managers can perform authorized review actions but are denied restricted employee-only and HR-only operations.
+
+- HR Scope:
+  Validate HR administrative control APIs for employee onboarding and mapping accuracy across department, project, and manager relationships. Verify project assignment updates, AI tools master data operations, reminder setup behavior, and threshold rule configuration with proper persistence and retrieval. Validate HR-level reporting and analytics outputs for monthly and on-demand reports, including employee, team, department, and project summaries, as well as AI tool usage insights. Confirm export generation for Excel/PDF is successful, complete, and consistent with report API data.
+
+- Cross-Role Integration Scope:
+  Validate end-to-end business continuity across roles using the full flow: Task creation -> Submit -> Manager approval/rejection -> Reporting inclusion. Confirm rejection events trigger notification APIs with correct recipients, templates, and payload fields. Execute explicit RBAC validation across Employee, Manager, and HR to ensure each role can access only permitted endpoints and data scopes. Perform API-to-database consistency checks for all critical operations to ensure response payloads, persisted records, status transitions, and aggregates remain synchronized throughout the workflow.
+
+Out of Scope
+
+- UI/UX validations beyond API trigger confirmation.
+- Production performance benchmarking and long-duration soak testing.
+
+8. Assumptions & Constraints
+
 Assumptions
 
-QA environments are stable, reachable, and have required network/API access.
-API specifications (endpoints, schemas, status codes, error models) are baselined before test execution.
-Test accounts for all roles (Employee, Manager, HR/Admin) are provisioned with valid auth tokens/credentials.
-Seed test data exists for task lifecycle, approval/rejection, and monthly reporting scenarios.
-Scheduler/email integrations are available in non-prod (or equivalent trigger endpoints are exposed for QA).
-Logging/traceability is enabled so request IDs, failures, and background job outcomes can be validated.
-Defect and test management tools are accessible to QA/Dev with proper permissions.
-External dependencies (mail service, reporting jobs, DB access) are available during planned test windows.
+- QA environments are stable, reachable, and have required network/API access.
+- API specifications (endpoints, schemas, status codes, error models) are baselined before test execution.
+- Test accounts for all roles (Employee, Manager, HR) are provisioned with valid auth tokens/credentials.
+- Seed test data exists for task lifecycle, approval/rejection, and monthly reporting scenarios.
+- Scheduler/email integrations are available in non-prod, or equivalent trigger endpoints are exposed for QA.
+- Logging/traceability is enabled so request IDs, failures, and background job outcomes can be validated.
+- QA has required database read access for backend data validation.
 
 Constraints
 
-Changing API contracts during execution may force frequent test case rework.
-Limited production-like data volume may reduce confidence in reporting/performance realism.
-Time-dependent workflows (daily reminders, month-end reports) require clock control or manual trigger support.
-Dependency outages/instability (email, scheduler, DB, auth) can block end-to-end API validation.
-External service quotas/rate limits in QA may cap load and negative/destructive testing depth.
-Restricted direct DB/log access may limit deep state verification for some backend-only flows.
-Tight timelines may prioritize critical path APIs over full regression in every cycle.
-Environment refreshes/data resets can invalidate previously executed scenario continuity.
+- Changing API contracts during execution may force frequent test case rework.
+- Limited production-like data volume may reduce confidence in reporting realism.
+- Time-dependent workflows (daily reminders, month-end reports) require clock control or manual trigger support.
+- Dependency outages or instability (email, scheduler, DB, auth) can block end-to-end API validation.
+- External service quotas/rate limits in QA may cap load and negative/destructive testing depth.
+- Tight timelines may prioritize critical path APIs over full regression in every cycle.
+- Environment refreshes/data resets can invalidate previously executed scenario continuity.
+
+9. API Testing Approach
+
+This section defines the validation strategy for functional correctness, security, data integrity, workflow reliability, and reporting accuracy across Employee, Manager, and HR APIs.
+
+Core API Validation
+
+- HTTP Status Code Validation:
+  Ensure each endpoint returns the correct status code for expected and error conditions. Task creation must return 201 CREATED, successful fetch/update must return 200 OK, invalid payload must return 400 BAD REQUEST, unauthenticated requests must return 401 UNAUTHORIZED, and unauthorized role access must return 403 FORBIDDEN.
+
+- Response Payload Validation:
+  Validate response JSON schema, field names, data types, and business values. Error payloads must include consistent message, code, and validation detail structures.
+
+- Response Header Validation:
+  Verify required headers for content type, caching behavior, security policy expectations, and performance-related metadata.
+
+- Application State Validation:
+  After each successful API operation, verify that the system state is correctly updated for task records, approval status, and reporting aggregates.
+
+- Performance Sanity Validation:
+  Confirm that successful operations also meet acceptable response-time thresholds; tests fail when timing criteria are exceeded.
+
+Functional and Scenario-Based Testing
+
+- Basic Positive Testing (Happy Paths):
+  Validate expected business flows for Employee, Manager, and HR APIs against agreed acceptance criteria.
+
+- Extended Positive Testing:
+  Validate optional request fields, filters, sorting, pagination, and non-mandatory metadata handling.
+
+- Negative Testing:
+  Validate graceful handling of invalid or conflicting scenarios, including duplicate submissions, missing required fields, invalid identifiers, and null/empty values.
+
+- Destructive and Robustness Testing:
+  Validate API resilience under extreme payload sizes, rapid repeated requests, boundary values, and malformed request structures.
+
+- Endpoint Isolation Testing:
+  Execute endpoints independently to validate request schema, status code, response payload, and side effects without dependency on previous calls.
+
+- Multi-Step Workflow Testing:
+  Validate complete business sequence: create task -> submit -> manager approve/reject -> fetch updated status -> include in reporting -> export report -> verify output.
+
+Security and Access Validation
+
+- Authentication Validation:
+  Ensure APIs enforce the approved authentication method and reject invalid, expired, or missing credentials.
+
+- Role Permission Validation:
+  Verify endpoint-level authorization rules for Employee, Manager, and HR, and deny unauthorized role actions.
+
+- Protocol Validation:
+  Validate API behavior on HTTP/HTTPS exactly per specification and environment policy.
+
+- Data Exposure and Abuse Prevention Validation:
+  Ensure internal-only fields are not exposed in external payloads, and verify controls such as rate limiting, throttling, and access governance.
+
+Mentor Suggested Enhancements
+
+- Database Validation (Enhanced):
+  Verify data persistence after each API operation and validate lifecycle transitions as Draft -> Submitted -> Approved/Rejected in database records.
+
+- Productivity Calculation Validation (Enhanced):
+  Validate calculation behavior for all scenarios: Estimated > Actual, Estimated = Actual, and Estimated < Actual.
+
+- Reporting Validation (Enhanced):
+  Verify aggregated reporting accuracy and cross-check API report outputs with underlying database values.
+
+- RBAC Negative Scenarios (Enhanced):
+  Validate unauthorized access attempts for Employee, Manager, and HR roles and confirm correct denial behavior.
+
+- Error Response Validation (Enhanced):
+  Validate field-level validation messages, response format consistency, and predictable error structure across endpoints.
+
+12. Testing Phase Entry/Exit Criteria
+
+Phase Entry Criteria
+
+- Pre-configured test environments are made available for the QA team with necessary logon permissions.
+- Test data is made available in the test environments.
+- Required access permissions are available for execution of test scripts and application testing.
+- Approved API requirements/specification is available.
+
+Phase Exit Criteria
+
+- The team has executed all planned tests against assigned applications.
+- The developer has resolved all must-fix bugs.
+- The QA team has verified and closed all open defects in the defect report.
+- No high/critical defects remain open.
+- Test summary is shared with stakeholders.
+
+Test Schedule
+
+- Test scenario creation: 08-Apr-2026 to 10-Apr-2026.
+- Test case creation: 11-Apr-2026 to 14-Apr-2026.
+- API execution cycle 1: 15-Apr-2026 to 18-Apr-2026.
+- Regression and re-test cycle: 19-Apr-2026 to 21-Apr-2026.
+- Final sign-off summary: 22-Apr-2026.
+
+14. QA Team Responsibilities
+
+- Create and maintain API test scenarios and detailed test cases.
+- Execute API tests for functional, RBAC, negative, and reporting validations.
+- Database validation to ensure data correctness after API operations.
+- Validate end-to-end business workflow behavior from task creation to reporting.
+- Log, track, and retest defects with clear evidence and reproducible steps.
+- Maintain Defect Report in Excel format for this project, including severity, priority, owner, status, and closure remarks.
+- Provide daily status updates and final test summary to stakeholders.
